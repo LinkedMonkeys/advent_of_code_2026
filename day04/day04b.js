@@ -3,9 +3,12 @@
 const fs = require('fs');
 
 let barcode = fs.readFileSync(0, 'utf8').split('\n').join(''); // Ugh!  Windows newline is \r\n.
+// let barcode = fs.readFileSync(0, 'utf8').split('\r\n').join(''); // Ugh!  Windows newline is \r\n.
 let chars = 'roygbv'; // List of all legal characters.
 
 console.log(`Barcode: ${barcode}`);
+
+// console.log(is_candidate_instruction('rro???g?g?????r?', barcode))
 
 for (let i=1; i<barcode.length+1; i++) {
     // console.log(i);
@@ -18,7 +21,7 @@ for (let i=1; i<barcode.length+1; i++) {
 
 // This function takes a potential instruction and a barcode.  It will try all possible combinations of letters filling in for the ? characters and see if any are valid for generating the barcode.
 function fill_and_check(instruction, barcode) {
-    console.log(`Checking ${instruction}, ${barcode}`);
+    // console.log(`Checking ${instruction} (${instruction.length}), ${barcode}`);
     if (!instruction.includes('?')) {
         return is_candidate_instruction(instruction, barcode)
     } else if (!is_candidate_instruction(instruction, barcode)) {
@@ -37,11 +40,13 @@ function fill_and_check(instruction, barcode) {
 function is_candidate_instruction(instruction, barcode) {
     // console.log(`Checking ${instruction}, ${barcode}`);
     for (let i=0; i<barcode.length; i++) {
-        if (!(instruction[i] == '?' || instruction[i%instruction.length] == barcode[i])) {
+        // console.log(`${barcode[i]}  ${instruction[i%instruction.length]}`);
+        if (!(barcode[i] == '?' || instruction[i%instruction.length] == '?' || instruction[i%instruction.length] == barcode[i]) ) {
+            
             // console.log(i);
             return false;
         }
     }
-    console.log(instruction);
+    // console.log(instruction);
     return true;
 }
